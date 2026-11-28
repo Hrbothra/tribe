@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
+  
+  --color-bg-base: var(--bgBase);
+  --color-bg-section: var(--bgSection);
+  --color-text-primary: var(--textPrimary);
+  --color-text-secondary: var(--textSecondary);
+  --color-text-highlight: var(--textHighlight);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accentSoft);
+  --color-accent-glow: var(--accentGlow);
+}
+
+:root {
+  --bgBase: #020617;
+  --bgSection: #0F172A;
+  --textPrimary: #E2E8F0;
+  --textSecondary: #94A3B8;
+  --textHighlight: #FFFFFF;
+  --accent: #3B82F6;
+  --accentSoft: #2563EB;
+  --accentGlow: #60A5FA;
+
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --letter-spacing: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bgBase);
+  color: var(--textPrimary);
+  font-family: var(--font-body);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing);
+  line-height: 1.2;
+}
+
+p, span, div, li, a, button {
+  letter-spacing: var(--letter-spacing);
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Custom Utilities for Textures and Gradients */
+.bg-overlay {
+  background-image: linear-gradient(var(--bgOverlay, to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%));
+}
+
+.texture-grain-dark {
+  position: relative;
+}
+.texture-grain-dark::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 10;
+}
